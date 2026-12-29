@@ -1,0 +1,11 @@
+{
+  "name": "utility-tools",
+  "displayName": "Utility Tools",
+  "author": "Tinn",
+  "description": "Compiled Java client-side QoL HUD tools with exact 1:1 multiplayer & single-player PATH for Serpulo and Erekir.",
+  "main": "utilitytools.UtilityToolsMod",
+  "version": "1.0",
+  "minGameVersion": "146",
+  "java": true,
+  "hidden": true
+}
