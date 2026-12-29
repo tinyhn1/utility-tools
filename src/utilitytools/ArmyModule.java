@@ -83,7 +83,7 @@ public class ArmyModule {
                 }
             });
             if (tmpIds.size > 0) {
-                Call.commandUnits(Vars.player, tmpIds.toArray(), null, null, new Vec2(Vars.player.x, Vars.player.y), false, false);
+                Call.commandUnits(Vars.player, tmpIds.toArray(), null, null, new Vec2(Vars.player.x, Vars.player.y));
                 if (Vars.ui != null) Vars.ui.showInfoToast("Commanded " + tmpIds.size + " units", 1.5f);
             }
             d.hide();

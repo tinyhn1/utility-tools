@@ -134,7 +134,7 @@ public class AutoBombModule {
                 tmpPos.set(core.x + Mathf.cos(ang) * r, core.y + Mathf.sin(ang) * r);
                 tmpIds.clear();
                 tmpIds.add(u.id);
-                Call.commandUnits(Vars.player, tmpIds.toArray(), null, null, tmpPos, false, false);
+                Call.commandUnits(Vars.player, tmpIds.toArray(), null, null, tmpPos);
             }
         } else if (actionMode == 3) {
             // Spin CCW around core (T1 20 tiles)
@@ -146,7 +146,7 @@ public class AutoBombModule {
                 tmpPos.set(core.x + Mathf.cos(ang) * r, core.y + Mathf.sin(ang) * r);
                 tmpIds.clear();
                 tmpIds.add(u.id);
-                Call.commandUnits(Vars.player, tmpIds.toArray(), null, null, tmpPos, false, false);
+                Call.commandUnits(Vars.player, tmpIds.toArray(), null, null, tmpPos);
             }
         } else if (actionMode == 1) {
             // Auto Attack nearest enemy core
@@ -156,7 +156,7 @@ public class AutoBombModule {
                 for (int i = 0; i < squad.size; i++) {
                     tmpIds.add(squad.get(i).id);
                 }
-                Call.commandUnits(Vars.player, tmpIds.toArray(), null, enemyCore, null, false, false);
+                Call.commandUnits(Vars.player, tmpIds.toArray(), enemyCore, null, null);
             }
         }
     }

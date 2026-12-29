@@ -98,7 +98,7 @@ public class UtilityToolsMod extends Mod {
 
         // Top-left master wrench toggle
         Vars.ui.hudGroup.fill(cont -> {
-            cont.top().left().padTop(6f).padLeft(6f);
+            cont.top().left().marginTop(6f).marginLeft(6f);
             cont.button("UT", Styles.cleart, () -> {
                 masterOn = !masterOn;
                 Core.settings.put("ut_master_on", masterOn);
@@ -153,7 +153,7 @@ public class UtilityToolsMod extends Mod {
 
         leftBar.visible = masterOn;
         Vars.ui.hudGroup.fill(cont -> {
-            cont.left().padLeft(4f);
+            cont.left().marginLeft(4f);
             cont.add(leftBar);
         });
 
@@ -184,7 +184,7 @@ public class UtilityToolsMod extends Mod {
 
         bottomBar.visible = masterOn;
         Vars.ui.hudGroup.fill(cont -> {
-            cont.bottom().padBottom(4f);
+            cont.bottom().marginBottom(4f);
             cont.add(bottomBar);
         });
     }

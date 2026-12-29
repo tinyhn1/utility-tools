@@ -142,7 +142,7 @@ public class HudOverlayModule {
         });
         resTable.visible = false;
         Vars.ui.hudGroup.fill(cont -> {
-            cont.top().right().padTop(56f).padRight(8f);
+            cont.top().right().marginTop(56f).marginRight(8f);
             cont.add(resTable);
         });
     }
