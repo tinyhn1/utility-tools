@@ -15,6 +15,8 @@ val projectName = project.name
 
 repositories {
     mavenCentral()
+    maven("https://raw.githubusercontent.com/Zelaux/MindustryRepo/master/repository")
+    maven("https://maven.xpdustry.com/mindustry")
     maven("https://maven.scijava.org/content/repositories/public/")
     maven("https://www.jitpack.io")
 }
