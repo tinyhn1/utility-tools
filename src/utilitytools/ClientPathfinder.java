@@ -302,7 +302,7 @@ public class ClientPathfinder {
         int height = Vars.world.height();
         int startPos = start.x + start.y * width;
         int endPos = end.x + end.y * width;
-        int costType = unit.type.flowfieldPathType;
+        int costType = getUnitCostType(unit);
         PathCost pathCost = getPathCost(costType);
         boolean isNaval = (costType == Pathfinder.costNaval);
         int teamId = unit.team.id;
@@ -391,6 +391,14 @@ public class ClientPathfinder {
             pts[idx++] = targetPos.y;
         }
         outCache.size = idx;
+    }
+
+    public static int getUnitCostType(Unit unit) {
+        if (unit == null || unit.type == null) return Pathfinder.costGround;
+        if (unit.type.naval) return Pathfinder.costNaval;
+        if (unit.type.allowLegStep) return Pathfinder.costLegs;
+        if (unit.type.hovering) return Pathfinder.costHover;
+        return Pathfinder.costGround;
     }
 
     private PathCost getPathCost(int costType) {

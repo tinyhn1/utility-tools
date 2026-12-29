@@ -190,7 +190,7 @@ public class PathRenderer {
         activeTeams.clear();
         for (int i = 0; i < Vars.state.rules.spawns.size; i++) {
             SpawnGroup g = Vars.state.rules.spawns.get(i);
-            Team t = g.team == null ? Vars.state.rules.waveTeam : g.team;
+            Team t = Vars.state.rules.waveTeam;
             if (t != null && t != pTeam) {
                 activeTeams.add(t.id);
             }
@@ -237,13 +237,13 @@ public class PathRenderer {
 
         long key = cmd != null
             ? (((long) unit.id) << 32) | (long) Point2.pack((int) (cmd.x / 8f), (int) (cmd.y / 8f))
-            : (((long) Point2.pack(unit.tileX(), unit.tileY())) << 32) | ((long) unit.type.flowfieldPathType << 8) | (long) unit.team.id;
+            : (((long) Point2.pack(unit.tileX(), unit.tileY())) << 32) | ((long) ClientPathfinder.getUnitCostType(unit) << 8) | (long) unit.team.id;
 
         PathCache cache = unitCache.get(key);
         if (cache == null || frameNow - cache.lastUpdateTime > UPDATE_INTERVAL) {
             if (cache == null) {
                 cache = new PathCache();
-                cache.costType = unit.isFlying() ? 6 : unit.type.flowfieldPathType;
+                cache.costType = unit.isFlying() ? 6 : ClientPathfinder.getUnitCostType(unit);
                 unitCache.put(key, cache);
             }
             if (frameUpdates < MAX_UPDATES_PER_FRAME) {
@@ -261,7 +261,7 @@ public class PathRenderer {
                 } else {
                     Tile t = unit.tileOn();
                     if (t != null) {
-                        traceFlowfieldPath(t, unit.team, unit.type.flowfieldPathType, cache, getMaxSteps(), true);
+                        traceFlowfieldPath(t, unit.team, ClientPathfinder.getUnitCostType(unit), cache, getMaxSteps(), true);
                     } else {
                         cache.size = 0;
                     }
@@ -383,7 +383,7 @@ public class PathRenderer {
 
         Vec2 cmd = getCommandTarget(unit);
         if (cmd != null) {
-            Color col = colorForCost(unit.isFlying() ? 6 : unit.type.flowfieldPathType);
+            Color col = colorForCost(unit.isFlying() ? 6 : ClientPathfinder.getUnitCostType(unit));
             if (frameCrux || unit.isFlying()) {
                 if (segmentVisible(unit.x, unit.y, cmd.x, cmd.y)) {
                     Draw.color(col, 0.9f);
@@ -407,7 +407,7 @@ public class PathRenderer {
 
         long key = cmd != null
             ? (((long) unit.id) << 32) | (long) Point2.pack((int) (cmd.x / 8f), (int) (cmd.y / 8f))
-            : (((long) Point2.pack(unit.tileX(), unit.tileY())) << 32) | ((long) unit.type.flowfieldPathType << 8) | (long) unit.team.id;
+            : (((long) Point2.pack(unit.tileX(), unit.tileY())) << 32) | ((long) ClientPathfinder.getUnitCostType(unit) << 8) | (long) unit.team.id;
 
         PathCache cache = unitCache.get(key);
         if (cache == null || cache.size < 4) return;
