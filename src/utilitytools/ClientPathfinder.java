@@ -347,4 +347,55 @@ public class ClientPathfinder {
                 if (closed.contains(npos)) continue;
 
                 int cost = pathCost.getCost(teamId, Vars.pathfinder.get(nx, ny));
-                if (cost == -1
+                if (cost == -1) continue;
+                if (isNaval && cost >= 6000) continue;
+
+                if (p.x != 0 && p.y != 0) {
+                    int c1 = pathCost.getCost(teamId, Vars.pathfinder.get(cx + p.x, cy));
+                    int c2 = pathCost.getCost(teamId, Vars.pathfinder.get(cx, cy + p.y));
+                    if (c1 == -1 || c2 == -1) continue;
+                }
+
+                float stepDist = (p.x != 0 && p.y != 0) ? 1.414f : 1f;
+                float tentativeG = current.gScore + stepDist * (1f + cost * 0.05f);
+                if (tentativeG < gScores.get(npos, Float.MAX_VALUE)) {
+                    cameFrom.put(npos, current.pos);
+                    gScores.put(npos, tentativeG);
+                    open.add(new AStarNode(npos, tentativeG, tentativeG + Mathf.dst(nx, ny, end.x, end.y)));
+                }
+            }
+        }
+
+        pathNodes.clear();
+        int curr = bestPos;
+        pathNodes.add(curr);
+        while (curr != startPos && cameFrom.containsKey(curr)) {
+            curr = cameFrom.get(curr);
+            pathNodes.add(curr);
+        }
+
+        int count = Math.min(pathNodes.size, maxSteps);
+        int req = (count + (reached ? 2 : 1)) * 2;
+        outCache.ensureCapacity(req);
+        float[] pts = outCache.data;
+        int idx = 0;
+        pts[idx++] = unit.x;
+        pts[idx++] = unit.y;
+        for (int i = pathNodes.size - 1, n = 0; i >= 0 && n < count; i--, n++) {
+            int node = pathNodes.get(i);
+            pts[idx++] = (node % width) * Vars.tilesize;
+            pts[idx++] = (node / width) * Vars.tilesize;
+        }
+        if (reached) {
+            pts[idx++] = targetPos.x;
+            pts[idx++] = targetPos.y;
+        }
+        outCache.size = idx;
+    }
+
+    private PathCost getPathCost(int costType) {
+        return (costType >= 0 && costType < Pathfinder.costTypes.size)
+            ? Pathfinder.costTypes.get(costType)
+            : Pathfinder.costTypes.get(0);
+    }
+}
