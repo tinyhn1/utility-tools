@@ -8,7 +8,6 @@ sourceSets.main {
     java.setSrcDirs(listOf("src"))
 }
 
-// Change to "v146" or "latest" if needed.
 val mindustryVersion = "v146"
 val isWindows = System.getProperty("os.name").lowercase().contains("windows")
 val sdkRoot: String? = System.getenv("ANDROID_HOME") ?: System.getenv("ANDROID_SDK_ROOT")
@@ -16,29 +15,8 @@ val projectName = project.name
 
 repositories {
     mavenCentral()
-    ivy {
-        url = uri("https://github.com/")
-        patternLayout {
-            val pattern = when (mindustryVersion) {
-                "latest" -> "/[organisation]/[module]/releases/[revision]/download/dependencies.jar"
-                "be" -> "/[organisation]/[module]/releases/download/master/[revision].jar"
-                else -> "/[organisation]/[module]/releases/download/[revision]/dependencies.jar"
-            }
-            val path = pattern.substring(0, pattern.lastIndexOf('/'))
-            artifact("$path/[classifier].jar")
-            artifact(pattern.replaceFirst(Regex("""\.jar$"""), "(-[classifier]).jar"))
-        }
-        metadataSources {
-            artifact()
-        }
-        content {
-            if (mindustryVersion == "be") {
-                includeVersion("Anuken", "MindustryBuilds", "latest")
-            } else {
-                includeVersion("Anuken", "Mindustry", mindustryVersion)
-            }
-        }
-    }
+    maven("https://maven.scijava.org/content/repositories/public/")
+    maven("https://www.jitpack.io")
 }
 
 java {
@@ -47,7 +25,7 @@ java {
 }
 
 dependencies {
-    compileOnly(if (mindustryVersion == "be") "Anuken:MindustryBuilds:latest" else "Anuken:Mindustry:$mindustryVersion")
+    compileOnly("com.github.Anuken.Mindustry:core:$mindustryVersion")
 }
 
 tasks.jar {
