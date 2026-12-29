@@ -397,7 +397,6 @@ public class ClientPathfinder {
         if (unit == null || unit.type == null) return Pathfinder.costGround;
         if (unit.type.naval) return Pathfinder.costNaval;
         if (unit.type.allowLegStep) return Pathfinder.costLegs;
-        if (unit.type.hovering) return Pathfinder.costHover;
         return Pathfinder.costGround;
     }
 
