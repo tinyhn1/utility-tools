@@ -279,7 +279,8 @@ public class AutoToolsModule {
                 bestPlan = plan;
             }
         }
-        if (bestPlan == null) return;
+                if (bestPlan == null) return;
+        final Teams.BlockPlan targetPlan = bestPlan;
 
         builderUnits.clear();
         Groups.unit.each(u -> {
@@ -287,7 +288,7 @@ public class AutoToolsModule {
             if (u.type == UnitTypes.poly || u.type == UnitTypes.mega) {
                 builderUnits.add(u);
                 u.clearBuilding();
-                u.addBuild(new BuildPlan(bestPlan.x, bestPlan.y, bestPlan.rotation, Vars.content.block(bestPlan.block)));
+                u.addBuild(new BuildPlan(targetPlan.x, targetPlan.y, targetPlan.rotation, Vars.content.block(targetPlan.block)));
             }
         });
     }
